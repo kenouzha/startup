@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syanatech Services - À propos</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            border-radius: 10px;
+        }
+
+        .section-title.text-start::after {
+            left: 0;
+            transform: none;
+        }
+
+        /* Modern Image Display */
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image-wrapper:hover .about-image {
+            transform: scale(1.05);
+        }
+
+        /* Values list */
+        .value-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .value-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        /* Stats Cards Enhancement */
+        .stats-card {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stats-card i {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .stats-card h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        .stats-card p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 0;
+        }
+
+        /* Activities Cards */
+        .activity-card {
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .office-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .activity-card:hover .office-img {
+            transform: scale(1.05);
+        }
+
+        /* Team Cards Enhancement */
+        .team-card {
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding-top: 30px;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-img-wrapper {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #eef2ff;
+            color: #4f46e5;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: #4f46e5;
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Decorative Background */
+        .bg-decorative {
+            position: relative;
+        }
+
+        .bg-decorative::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .partner-img {
+            transition: all 0.3s ease;
+            filter: grayscale(100%) opacity(0.7);
+        }
+
+        .partner-img:hover {
+            filter: grayscale(0%) opacity(1);
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navigation-placeholder"></div>
+
+    <header>
+        <!-- Page Header Banner -->
+        <div class="py-5 text-white text-center"
+            style="background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); position: relative; overflow: hidden;">
+            <div class="container position-relative" style="z-index: 2;">
+                <h1 class="display-4 fw-bold" data-aos="fade-down">À propos de nous</h1>
+                <p class="lead opacity-90" data-aos="fade-up" data-aos-delay="100">Découvrez l'équipe et la mission
+                    derrière Syanatech Services</p>
+            </div>
+            <!-- Decorative circle -->
+            <div
+                style="position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;">
+            </div>
+            <div
+                style="position: absolute; bottom: -30%; left: -5%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;">
+            </div>
+        </div>
+    </header>
+
+    <main class="bg-decorative">
+        <div class="container py-5">
+            <!-- Section Qui sommes-nous -->
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <h2 class="section-title text-start">Qui sommes-nous ?</h2>
+                    <p class="text-muted fs-5 mb-4">Syanatech Services est une startup algérienne spécialisée dans la
+                        maintenance informatique et le dépannage à domicile. Fondée en 2026, notre mission est de
+                        fournir des services informatiques de qualité, accessibles et fiables.</p>
+
+                    <h4 class="fw-bold mb-4">Nos valeurs</h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-user-tie"></i></div>
+                                <span class="fw-medium">Professionnalisme</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-search"></i></div>
+                                <span class="fw-medium">Transparence</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-bolt"></i></div>
+                                <span class="fw-medium">Rapidité d'intervention</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="value-item">
+                                <div class="value-icon"><i class="fas fa-smile"></i></div>
+                                <span class="fw-medium">Satisfaction client</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistiques -->
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="stats-card">
+                                <i class="fas fa-smile"></i>
+                                <h3>500+</h3>
+                                <p>Clients satisfaits</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stats-card">
+                                <i class="fas fa-tools"></i>
+                                <h3>1000+</h3>
+                                <p>Interventions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=800&h=600&fit=crop"
+                            alt="Syanatech Services - Bureau" class="about-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wave SVG Divider for visual break -->
+            <div style="height: 50px;"></div>
+
+            <!-- Galerie d'images de l'activité -->
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Nos activités</h2>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="activity-card pb-3">
+                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&h=250&fit=crop"
+                            alt="Support technique" class="office-img mb-3">
+                        <h5 class="text-center fw-bold px-3">Support technique à domicile</h5>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="activity-card pb-3">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=250&fit=crop"
+                            alt="Installation réseau" class="office-img mb-3">
+                        <h5 class="text-center fw-bold px-3">Installation et configuration réseau</h5>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="activity-card pb-3">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&h=250&fit=crop"
+                            alt="Sécurité informatique" class="office-img mb-3">
+                        <h5 class="text-center fw-bold px-3">Sécurité et protection des données</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 50px;"></div>
+
+            <!-- Notre équipe -->
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Notre équipe</h2>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card text-center team-card h-100">
+                        <div class="team-img-wrapper">
+                            <img src="img/1.jpg" class="team-img" alt="CEO">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Hani Kounouz Amira</h5>
+                            <p class="text-primary fw-medium small text-uppercase mb-2">Responsable Marketing</p>
+                            <p class="text-muted mb-3">Experte en stratégies digitales et communication web.</p>
+                            <div class="social-links">
+                                <a href="#" class="me-2"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card text-center team-card h-100">
+                        <div class="team-img-wrapper">
+                            <img src="img/2.jpg" class="team-img" alt="Technicien">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Khafrabbi Meriem</h5>
+                            <p class="text-primary fw-medium small text-uppercase mb-2">UI/UX Designer</p>
+                            <p class="text-muted mb-3">Spécialiste en conception d'interfaces intuitives et esthétiques.
+                            </p>
+                            <div class="social-links">
+                                <a href="#" class="me-2"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card text-center team-card h-100">
+                        <div class="team-img-wrapper">
+                            <img src="img/3.jpg" class="team-img" alt="Support">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Zahari Salsabil</h5>
+                            <p class="text-primary fw-medium small text-uppercase mb-2">Développeuse Full Stack</p>
+                            <p class="text-muted mb-3">Experte en création d'applications web modernes et performantes.
+                            </p>
+                            <div class="social-links">
+                                <a href="#" class="me-2"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 50px;"></div>
+
+            <!-- Section Ils nous font confiance -->
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Ils nous font confiance</h2>
+            </div>
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-6 col-md-3 text-center" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=200&h=150&fit=crop"
+                        class="img-fluid rounded partner-img" alt="Entreprise partenaire">
+                </div>
+                <div class="col-6 col-md-3 text-center" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=150&fit=crop"
+                        class="img-fluid rounded partner-img" alt="Équipe au travail">
+                </div>
+                <div class="col-6 col-md-3 text-center" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=200&h=150&fit=crop"
+                        class="img-fluid rounded partner-img" alt="Maintenance serveur">
+                </div>
+                <div class="col-6 col-md-3 text-center" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=200&h=150&fit=crop"
+                        class="img-fluid rounded partner-img" alt="Bureau moderne">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    <!-- Initialize AOS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syanatech Services - Mentions Légales</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* Decorative Background */
+        .bg-decorative {
+            position: relative;
+        }
+
+        .bg-decorative::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Card Enhancement */
+        .cgu-card {
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            padding: 3rem;
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .article-title {
+            color: #4f46e5;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .article-icon {
+            color: #06b6d4;
+            font-size: 1.2rem;
+        }
+
+        .cgu-text {
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .cgu-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navigation-placeholder"></div>
+    
+    <header>
+        <!-- Page Header Banner -->
+        <div class="py-5 text-white text-center"
+            style="background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); position: relative; overflow: hidden; padding-bottom: 120px !important;">
+            <div class="container position-relative" style="z-index: 2;">
+                <h1 class="display-4 fw-bold" data-aos="fade-down">Mentions Légales</h1>
+                <p class="lead opacity-90" data-aos="fade-up" data-aos-delay="100">Informations légales de Syanatech Services</p>
+            </div>
+            <!-- Decorative circles -->
+            <div style="position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;"></div>
+            <div style="position: absolute; bottom: -30%; left: -5%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;"></div>
+        </div>
+    </header>
+
+    <main class="bg-decorative pb-5">
+        <div class="container pb-5">
+            <div class="cgu-card" data-aos="fade-up" data-aos-delay="200">
+                <h4 class="article-title"><i class="fas fa-building article-icon"></i> Éditeur du site</h4>
+                <p class="cgu-text"><strong>Syanatech Services</strong><br>
+                Société à responsabilité limitée<br>
+                Capital social : 1 000 000 DZD<br>
+                NRC : 123456789<br>
+                NIF : 123456789012345<br>
+                Siège social : 123 Rue Didouche Mourad, Alger Centre, Algérie<br>
+                Téléphone : +213 123 456 789<br>
+                Email : contact@syanatech.dz</p>
+                
+                <h4 class="article-title"><i class="fas fa-user-tie article-icon"></i> Directeur de la publication</h4>
+                <p class="cgu-text">Mohamed K., en qualité de Gérant</p>
+                
+                <h4 class="article-title"><i class="fas fa-server article-icon"></i> Hébergement</h4>
+                <p class="cgu-text">Hébergeur : OVH Cloud<br>
+                2 rue Kellermann, 59100 Roubaix, France<br>
+                Téléphone : +33 9 72 10 10 07</p>
+                
+                <h4 class="article-title"><i class="fas fa-copyright article-icon"></i> Propriété intellectuelle</h4>
+                <p class="cgu-text">L'ensemble des éléments du site (textes, images, logos, etc.) sont protégés par le droit d'auteur. Toute reproduction est interdite sans autorisation préalable.</p>
+                
+                <h4 class="article-title"><i class="fas fa-user-shield article-icon"></i> CNIL / Protection des données</h4>
+                <p class="cgu-text">Conformément à la loi algérienne n°18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, vous disposez d'un droit d'accès, de rectification et de suppression de vos données.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    <!-- Initialize AOS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        });
+    </script>
+</body>
+</html>

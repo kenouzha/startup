@@ -1,0 +1,433 @@
+/* ============================================
+   Syanatech Services - Styles Principaux
+   Palette: Blanc, Bleu, Dégradés de Bleu
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* ---------- Variables CSS ---------- */
+:root {
+    /* Modern Indigo / Teal Palette */
+    --primary-blue: #4f46e5;
+    /* Indigo 600 */
+    --secondary-blue: #06b6d4;
+    /* Cyan 500 */
+    --dark-blue: #312e81;
+    /* Indigo 900 */
+    --light-blue: #eef2ff;
+    /* Indigo 50 */
+    --gradient-blue: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+    --gradient-dark: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+    --white: #ffffff;
+    --gray-light: #f4f6f9;
+    /* Slate 50 */
+    --gray: #6b7280;
+    --text-main: #1e293b;
+    /* Slate 800 */
+
+    /* Modern Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+}
+
+/* ---------- Reset & Base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--gray-light);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+    flex: 1;
+    padding: 0px;
+    /*2rem 0;*/
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 1030;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-blue) !important;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+    color: var(--secondary-blue);
+}
+
+.nav-link {
+    color: var(--text-main) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.2rem;
+    border-radius: var(--radius-sm);
+}
+
+.nav-link:hover {
+    color: var(--primary-blue) !important;
+    background: var(--light-blue);
+    opacity: 1;
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: var(--shadow-md);
+    border-radius: var(--radius-md);
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+}
+
+.dropdown-item:hover {
+    background: var(--light-blue);
+    color: var(--primary-blue);
+}
+
+/* ---------- Header ---------- */
+header {
+    background: var(--gradient-blue);
+    color: var(--white);
+    /*padding: 2rem 0;*/
+    text-align: center;
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+}
+
+.header-content p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-bottom: 2rem;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.card-title {
+    color: var(--dark-blue);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    background: var(--gradient-blue);
+    color: var(--white);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+    padding: 1.25rem;
+    font-weight: 600;
+}
+
+/* ---------- Boutons ---------- */
+.btn-primary {
+    background: var(--gradient-blue);
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--gradient-dark);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.6);
+    color: var(--white);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    padding: 0.7rem 1.9rem;
+    /* Compensate for border */
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--gradient-blue);
+    border-color: transparent;
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+}
+
+/* ---------- Formulaires ---------- */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+}
+
+.form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--dark-blue);
+}
+
+/* Hide native password reveal in Edge/IE */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background: #0f172a;
+    /* Slate 900 */
+    color: var(--white);
+    padding: 4rem 0 1.5rem 0;
+    margin-top: auto;
+    border-top: 5px solid var(--primary-blue);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--secondary-blue);
+}
+
+.social-icons a {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    transition: opacity 0.3s ease;
+}
+
+.social-icons a:hover {
+    opacity: 0.8;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Sections ---------- */
+.section-title {
+    color: var(--dark-blue);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-blue);
+    border-radius: 2px;
+}
+
+.hero-section {
+    background: var(--gradient-blue);
+    color: var(--white);
+    padding: 6rem 0;
+    border-radius: 0 0 40px 40px;
+    margin-bottom: 4rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23dots)"/></svg>');
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.hero-section h2 {
+    font-weight: 700;
+    letter-spacing: -1px;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+}
+
+.hero-section p.lead {
+    font-weight: 300;
+    opacity: 0.9;
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+/* ---------- Services ---------- */
+.service-icon,
+.feature-icon {
+    font-size: 3rem;
+    background: var(--gradient-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .service-icon,
+.card:hover .feature-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.service-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    border: 4px solid var(--light-blue);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.card:hover .service-img {
+    transform: scale(1.05);
+    border-color: var(--secondary-blue);
+}
+
+/* ---------- Team ---------- */
+.team-member img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid var(--primary-blue);
+}
+
+/* ---------- FAQ ---------- */
+.accordion-button:not(.collapsed) {
+    background: var(--light-blue);
+    color: var(--primary-blue);
+}
+
+.accordion-button:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+}
+
+/* ---------- Jobs ---------- */
+.job-card {
+    border-left: 4px solid var(--primary-blue);
+}
+
+/* ---------- Authentication ---------- */
+.auth-card {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ---------- 404 Page ---------- */
+.error-404 {
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.error-404 h1 {
+    font-size: 8rem;
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .navbar-nav {
+        text-align: center;
+    }
+
+    .header-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-section {
+        padding: 2rem 0;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}

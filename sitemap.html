@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syanatech Services - Plan du site</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+        
+        /* Modern Cards */
+        .sitemap-card {
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .sitemap-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+        }
+        
+        .sitemap-card-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 25px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .sitemap-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+        }
+
+        .sitemap-card-header h5 {
+            font-weight: 700;
+            margin: 0;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+        }
+        
+        .sitemap-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(79, 70, 229, 0.1);
+            color: #4f46e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .sitemap-list {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .sitemap-list li {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .sitemap-list li:last-child {
+            border-bottom: none;
+        }
+
+        .sitemap-list a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .sitemap-list a i {
+            margin-right: 12px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .sitemap-list a:hover {
+            color: #4f46e5;
+            background-color: rgba(79, 70, 229, 0.02);
+            padding-left: 30px;
+        }
+        
+        .sitemap-list a:hover i {
+            opacity: 1;
+            transform: translateX(0);
+            color: #4f46e5;
+        }
+        
+        /* Decorative Background */
+        .bg-decorative {
+            position: relative;
+        }
+        
+        .bg-decorative::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Wave SVG Divider */
+        .wave-divider {
+            height: 100px;
+            overflow: hidden;
+            background: #f4f6f9;
+            margin-top: -1px;
+        }
+        
+        .wave-divider svg {
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="navigation-placeholder"></div>
+    
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-aos="fade-up"><i class="fas fa-diagram-project me-3"></i>Plan de la plateforme</h1>
+            <p class="page-subtitle" data-aos="fade-up" data-aos-delay="100">Trouvez facilement toutes les ressources et pages disponibles sur notre plateforme.</p>
+        </div>
+    </header>
+
+    <!-- Wave SVG Divider -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 500 150" preserveAspectRatio="none">
+            <path d="M0.00,49.98 C150.00,150.00 349.20,-49.98 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: #f4f6f9;"></path>
+        </svg>
+    </div>
+
+    <main class="py-5 bg-decorative">
+        <div class="container py-4">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="sitemap-card">
+                        <div class="sitemap-card-header">
+                            <h5>
+                                <div class="sitemap-icon-wrapper">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                Principal
+                            </h5>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i>Accueil</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-right"></i>À propos</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i>Contact</a></li>
+                            <li><a href="faq.html"><i class="fas fa-chevron-right"></i>FAQ</a></li>
+                            <li><a href="jobs.html"><i class="fas fa-chevron-right"></i>Carrières</a></li>
+                            <li><a href="sitemap.html"><i class="fas fa-chevron-right"></i>Plan du site</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="sitemap-card">
+                        <div class="sitemap-card-header">
+                            <h5>
+                                <div class="sitemap-icon-wrapper">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                Compte
+                            </h5>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li><a href="login.html"><i class="fas fa-chevron-right"></i>Connexion</a></li>
+                            <li><a href="subscribe.html"><i class="fas fa-chevron-right"></i>Inscription</a></li>
+                            <li><a href="subscribe.html?type=technician"><i class="fas fa-chevron-right"></i>Devenir technicien</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="sitemap-card">
+                        <div class="sitemap-card-header">
+                            <h5>
+                                <div class="sitemap-icon-wrapper">
+                                    <i class="fas fa-gavel"></i>
+                                </div>
+                                Légal
+                            </h5>
+                        </div>
+                        <ul class="sitemap-list">
+                            <li><a href="legal_notice.html"><i class="fas fa-chevron-right"></i>Mentions légales</a></li>
+                            <li><a href="privacy_policy.html"><i class="fas fa-chevron-right"></i>Politique de confidentialité</a></li>
+                            <li><a href="terms_of_use.html"><i class="fas fa-chevron-right"></i>Conditions d'utilisation</a></li>
+                            <li><a href="terms_of_sale.html"><i class="fas fa-chevron-right"></i>Conditions de vente</a></li>
+                            <li><a href="cookie_policy.html"><i class="fas fa-chevron-right"></i>Politique des cookies</a></li>
+                            <li><a href="accessibility_statement.html"><i class="fas fa-chevron-right"></i>Accessibilité</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search Section -->
+            <!--
+            <div class="sitemap-card mt-5" data-aos="fade-up" data-aos-delay="400">
+                <div class="sitemap-card-header">
+                    <h5>
+                        <div class="sitemap-icon-wrapper">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        Rechercher sur le site
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="input-group input-group-lg">
+                        <input type="text" id="search-input" class="form-control border-end-0" placeholder="Rechercher une page...">
+                        <button class="btn btn-primary border-start-0" type="button" style="background: #4f46e5; border-color: #4f46e5;">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div id="search-results" class="mt-3"></div>
+                </div>
+            </div>
+            -->
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    <!-- Initialize AOS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        });
+    </script>
+</body>
+</html>

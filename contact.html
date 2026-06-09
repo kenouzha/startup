@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syanatech Services - Contact</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            border-radius: 10px;
+        }
+
+        .section-title.text-start::after {
+            left: 0;
+            transform: none;
+        }
+
+        /* Buttons */
+        .btn-modern {
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary-modern {
+            background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary-modern:hover {
+            background: linear-gradient(135deg, #3730a3 0%, #312e81 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Hero Banner */
+        .hero-banner-contact {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://scienalysis.com/wp-content/uploads/2024/03/contact-us.png');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner-contact h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Modern Cards */
+        .modern-card {
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .modern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .modern-card-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            color: white;
+            padding: 1.5rem;
+            border-bottom: none;
+        }
+
+        /* Contact Items */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: #f8fafc;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            background: #eef2ff;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Social Icons */
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: #eef2ff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: #4f46e5;
+            color: white;
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Form Controls */
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbd5e1;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25);
+            background-color: #ffffff;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Maps & Images */
+        .map-frame {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .contact-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Office Images */
+        .office-card {
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            height: 100%;
+            padding-bottom: 1rem;
+        }
+
+        .office-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .office-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .office-card:hover .office-img {
+            transform: scale(1.05);
+        }
+
+        /* FAQ Item */
+        .faq-item {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: rgba(79, 70, 229, 0.1);
+        }
+
+        /* Decorative Background */
+        .bg-decorative {
+            position: relative;
+        }
+
+        .bg-decorative::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navigation-placeholder"></div>
+
+    <header>
+        <!-- Bannière d'accueil avec image -->
+        <div class="hero-banner-contact">
+            <div class="container position-relative" style="z-index: 2;">
+                <h1 class="display-4 fw-bold" data-aos="fade-down"><i class="fas fa-headset me-3"></i>Contactez-nous
+                </h1>
+                <p class="lead opacity-90" data-aos="fade-up" data-aos-delay="100">Notre équipe est à votre écoute pour
+                    toute question ou demande</p>
+            </div>
+            <!-- Decorative circles -->
+            <div
+                style="position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;">
+            </div>
+            <div
+                style="position: absolute; bottom: -30%; left: -5%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;">
+            </div>
+        </div>
+    </header>
+
+    <main class="bg-decorative">
+        <div class="container py-5">
+            <div class="row g-5">
+                <!-- Informations de contact -->
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="modern-card">
+                        <div class="modern-card-header">
+                            <h4 class="mb-0 fw-bold"><i class="fas fa-map-marker-alt me-2"></i> Nos coordonnées</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <strong class="d-block text-dark mb-1">Adresse :</strong>
+                                    <span class="text-muted">123 Rue Didouche Mourad, Alger Centre, Algérie</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <strong class="d-block text-dark mb-1">Téléphone :</strong>
+                                    <span class="text-muted">+213 123 456 789<br>+213 987 654 321</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <strong class="d-block text-dark mb-1">Email :</strong>
+                                    <span class="text-muted">contact@syanatech.dz<br>support@syanatech.dz</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-item mb-4">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <strong class="d-block text-dark mb-1">Horaires :</strong>
+                                    <span class="text-muted">Lundi - Vendredi : 9h00 - 18h00<br>Samedi : 9h00 -
+                                        13h00<br>Dimanche : Fermé</span>
+                                </div>
+                            </div>
+
+                            <!-- Réseaux sociaux -->
+                            <hr class="text-muted opacity-25">
+                            <div class="text-center mt-4">
+                                <strong class="d-block mb-3 text-dark">Suivez-nous :</strong>
+                                <div>
+                                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+
+                            <!-- Image bureau -->
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=250&fit=crop"
+                                alt="Notre bureau" class="contact-image mt-4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de contact -->
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="modern-card">
+                        <div class="modern-card-header">
+                            <h4 class="mb-0 fw-bold"><i class="fas fa-paper-plane me-2"></i> Envoyez-nous un message
+                            </h4>
+                        </div>
+                        <div class="card-body p-4 p-md-5">
+                            <form id="contact-form">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nom complet *</label>
+                                        <input type="text" class="form-control" name="name" required
+                                            placeholder="Votre nom complet">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" class="form-control" name="email" required
+                                            placeholder="votre@email.com">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Téléphone</label>
+                                        <input type="tel" class="form-control" name="phone"
+                                            placeholder="+213 00 00 00 00">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Sujet *</label>
+                                        <select class="form-select" name="subject" required>
+                                            <option value="">Choisissez un sujet</option>
+                                            <option value="maintenance">Demande de maintenance</option>
+                                            <option value="devis">Demande de devis</option>
+                                            <option value="information">Information</option>
+                                            <option value="reclamation">Réclamation</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Message *</label>
+                                        <textarea class="form-control" name="message" rows="6" required maxlength="500"
+                                            placeholder="Comment pouvons-nous vous aider ?"></textarea>
+                                        <div class="d-flex justify-content-end mt-1">
+                                            <small class="text-muted">Maximum 500 caractères</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-4 text-center">
+                                        <button type="submit" class="btn btn-modern btn-primary-modern w-100 py-3">
+                                            <i class="fas fa-paper-plane me-2"></i> Envoyer le message
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wave SVG Divider for visual break -->
+            <div style="height: 60px;"></div>
+
+            <!-- Google Maps frame pointant vers Annaba -->
+            <div class="mt-5" data-aos="fade-up">
+                <div class="modern-card">
+                    <div class="modern-card-header">
+                        <h4 class="mb-0 fw-bold"><i class="fas fa-map me-2"></i> Notre emplacement - Annaba</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <iframe class="map-frame"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102175.13228624862!2d7.68386265!3d36.900639949999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12f2c1a0c5b8b6b9%3A0x8b9c9e8b7c6d5e4f!2sAnnaba%2C%20Algeria!5e0!3m2!1sen!2sdz!4v1700000000000!5m2!1sen!2sdz"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 60px;"></div>
+
+            <!-- Galerie des agences / bureaux -->
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Nos espaces de travail</h2>
+            </div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="office-card">
+                        <div class="overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=400&h=250&fit=crop"
+                                alt="Bureau Syanatech" class="office-img">
+                        </div>
+                        <h5 class="text-center mt-4 fw-bold text-dark px-3">Bureau principal - Annaba</h5>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="office-card">
+                        <div class="overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400&h=250&fit=crop"
+                                alt="Équipe technique" class="office-img">
+                        </div>
+                        <h5 class="text-center mt-4 fw-bold text-dark px-3">Centre technique - Annaba</h5>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="office-card">
+                        <div class="overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=250&fit=crop"
+                                alt="Salle de formation" class="office-img">
+                        </div>
+                        <h5 class="text-center mt-4 fw-bold text-dark px-3">Salle de formation - Annaba</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 40px;"></div>
+
+            <!-- FAQ mini -->
+            <div class="mt-5 mb-5" data-aos="fade-up">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Questions fréquentes</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="faq-item">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-truck-fast text-primary me-2"></i> Intervenez-vous
+                                à domicile ?</h5>
+                            <p class="text-muted mb-0">Oui, nos techniciens se déplacent chez vous dans toute la région
+                                d'Annaba et ses environs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="faq-item">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-shield-alt text-primary me-2"></i> Vos services
+                                sont-ils garantis ?</h5>
+                            <p class="text-muted mb-0">Toutes nos interventions sont garanties 3 mois (pièces et main
+                                d'œuvre).</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="faq-item">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-clock text-primary me-2"></i> Quels sont vos
+                                délais d'intervention ?</h5>
+                            <p class="text-muted mb-0">Nous intervenons généralement sous 24 à 48h ouvrées après votre
+                                demande.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="faq-item">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-euro-sign text-primary me-2"></i> Les prix
+                                sont-ils fixes ?</h5>
+                            <p class="text-muted mb-0">Nous proposons des tarifs transparents. Un devis gratuit vous est
+                                fourni avant toute intervention.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    <!-- Initialize AOS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        });
+    </script>
+</body>
+
+</html>

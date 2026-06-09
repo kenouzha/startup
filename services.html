@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syanatech Services - Nos Services</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 3.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            border-radius: 10px;
+        }
+
+        /* Services Cards Enhancement */
+        .service-card {
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-img-top {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-img-top {
+            transform: scale(1.05);
+        }
+        
+        .service-img-wrapper {
+            position: relative;
+        }
+
+        .service-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            color: white;
+            font-size: 2rem;
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+            border: 4px solid #ffffff;
+            z-index: 10;
+        }
+
+        .card-body-custom {
+            padding: 3rem 1.5rem 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: #ffffff;
+            z-index: 1;
+        }
+
+        .badge-price {
+            font-size: 0.95rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+            border: none;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+            margin-top: auto;
+            color: white;
+        }
+
+        .service-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .service-list i {
+            color: #06b6d4;
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        
+        /* Modern Gallery */
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Modern Form */
+        .form-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        
+        .form-image {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+            border-color: #4f46e5;
+        }
+
+        .btn-modern {
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+            border: none;
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+            color: white;
+        }
+
+        /* Decorative Background */
+        .bg-decorative {
+            position: relative;
+        }
+        
+        .bg-decorative::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div id="navigation-placeholder"></div>
+    
+    <header>
+        <!-- Page Header Banner -->
+        <div class="py-5 text-white text-center" style="background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); position: relative; overflow: hidden;">
+            <div class="container position-relative py-4" style="z-index: 2;">
+                <h1 class="display-4 fw-bold" data-aos="fade-down"><i class="fas fa-cogs me-3"></i>Nos Services</h1>
+                <p class="lead opacity-90 mt-3" data-aos="fade-up" data-aos-delay="100">Des solutions informatiques complètes et adaptées à vos besoins</p>
+            </div>
+            <!-- Decorative circles -->
+            <div style="position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;"></div>
+            <div style="position: absolute; bottom: -30%; left: -5%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;"></div>
+        </div>
+    </header>
+
+    <main class="bg-decorative">
+        <div class="container py-5">
+
+            <!-- Section Title -->
+            <div class="text-center mb-5 pb-3" data-aos="fade-up">
+                <h2 class="section-title">Découvrez nos prestations</h2>
+            </div>
+            
+            <!-- Services Grid with g-5 for vertical/horizontal spacing -->
+            <div class="row g-5 mb-5 pb-5">
+                <!-- Service 1 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card h-100">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=400&h=250&fit=crop" alt="Dépannage PC" class="service-img-top">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="card-title text-center fw-bold mb-3">Dépannage PC</h4>
+                            <p class="text-muted text-center mb-4">Diagnostic complet, réparation matérielle et logicielle, optimisation des performances.</p>
+                            <ul class="service-list list-unstyled mb-4">
+                                <li><i class="fas fa-check-circle"></i> <span>Nettoyage interne</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Remplacement de composants</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Réinstallation système</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Suppression virus</span></li>
+                            </ul>
+                            <div class="text-center mt-auto">
+                                <span class="badge badge-price">À partir de 1500 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card h-100">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=250&fit=crop" alt="Réseau" class="service-img-top">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="card-title text-center fw-bold mb-3">Installation Réseau</h4>
+                            <p class="text-muted text-center mb-4">Configuration de réseaux domestiques et professionnels.</p>
+                            <ul class="service-list list-unstyled mb-4">
+                                <li><i class="fas fa-check-circle"></i> <span>Installation routeurs</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Configuration Wi-Fi</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Réseau filaire</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Sécurité réseau</span></li>
+                            </ul>
+                            <div class="text-center mt-auto">
+                                <span class="badge badge-price">À partir de 2000 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card h-100">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&h=250&fit=crop" alt="Sécurité" class="service-img-top">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="card-title text-center fw-bold mb-3">Sécurité Informatique</h4>
+                            <p class="text-muted text-center mb-4">Protection complète contre les menaces informatiques.</p>
+                            <ul class="service-list list-unstyled mb-4">
+                                <li><i class="fas fa-check-circle"></i> <span>Installation antivirus</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Configuration pare-feu</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Sauvegarde données</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Audit de sécurité</span></li>
+                            </ul>
+                            <div class="text-center mt-auto">
+                                <span class="badge badge-price">À partir de 2500 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card h-100">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="Sauvegarde" class="service-img-top">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-database"></i>
+                            </div>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="card-title text-center fw-bold mb-3">Sauvegarde et Récupération</h4>
+                            <p class="text-muted text-center mb-4">Protection et récupération de vos données importantes.</p>
+                            <ul class="service-list list-unstyled mb-4">
+                                <li><i class="fas fa-check-circle"></i> <span>Sauvegarde cloud</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Récupération fichiers</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Migration données</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Plan de reprise</span></li>
+                            </ul>
+                            <div class="text-center mt-auto">
+                                <span class="badge badge-price">À partir de 3000 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card h-100">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=250&fit=crop" alt="Formation" class="service-img-top">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-chalkboard-user"></i>
+                            </div>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="card-title text-center fw-bold mb-3">Formation Informatique</h4>
+                            <p class="text-muted text-center mb-4">Cours personnalisés pour maîtriser vos outils informatiques.</p>
+                            <ul class="service-list list-unstyled mb-4">
+                                <li><i class="fas fa-check-circle"></i> <span>Bureautique avancée</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Internet et sécurité</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Maintenance de base</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Création de contenu</span></li>
+                            </ul>
+                            <div class="text-center mt-auto">
+                                <span class="badge badge-price">À partir de 5000 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card h-100">
+                        <div class="service-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=250&fit=crop" alt="Entreprise" class="service-img-top">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-building"></i>
+                            </div>
+                        </div>
+                        <div class="card-body-custom">
+                            <h4 class="card-title text-center fw-bold mb-3">Solutions Entreprise</h4>
+                            <p class="text-muted text-center mb-4">Services adaptés aux besoins des professionnels.</p>
+                            <ul class="service-list list-unstyled mb-4">
+                                <li><i class="fas fa-check-circle"></i> <span>Infrastructure IT</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Support technique</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Gestion parc informatique</span></li>
+                                <li><i class="fas fa-check-circle"></i> <span>Cloud privé</span></li>
+                            </ul>
+                            <div class="text-center mt-auto">
+                                <span class="badge badge-price">Sur devis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galerie d'exemples de réalisations -->
+            <div class="text-center my-5 pt-5" data-aos="fade-up">
+                <h3 class="section-title">Nos réalisations</h3>
+            </div>
+            <div class="row g-4 mb-5 pb-5">
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=300&fit=crop" alt="Installation serveur" class="gallery-img">
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=400&h=300&fit=crop" alt="Bureau moderne" class="gallery-img">
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400&h=300&fit=crop" alt="Support technique" class="gallery-img">
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=300&fit=crop" alt="Formation" class="gallery-img">
+                </div>
+            </div>
+            
+            <!-- Demande de devis avec image -->
+            <div class="my-5 pt-4" data-aos="fade-up">
+                <div class="card form-card shadow-lg mb-5">
+                    <div class="row g-0">
+                        <div class="col-md-6 d-none d-md-block">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=800&fit=crop" alt="Demande de devis" class="form-image">
+                        </div>
+                        <div class="col-md-6 p-5">
+                            <h3 class="fw-bold mb-4"><i class="fas fa-file-signature text-primary me-2"></i> Demande de devis</h3>
+                            <p class="text-muted mb-4">Remplissez le formulaire ci-dessous pour obtenir une estimation gratuite. Nous vous répondrons sous 24h.</p>
+                            
+                            <form id="quote-form">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-medium small text-muted">Nom complet *</label>
+                                        <input type="text" class="form-control" name="name" required placeholder="John Doe">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-medium small text-muted">Email *</label>
+                                        <input type="email" class="form-control" name="email" required placeholder="john@example.com">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-medium small text-muted">Service souhaité *</label>
+                                    <select class="form-select" name="service" required>
+                                        <option value="">Choisissez un service</option>
+                                        <option value="depannage">Dépannage PC</option>
+                                        <option value="reseau">Installation réseau</option>
+                                        <option value="securite">Sécurité informatique</option>
+                                        <option value="sauvegarde">Sauvegarde et récupération</option>
+                                        <option value="formation">Formation</option>
+                                        <option value="entreprise">Solutions entreprise</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-medium small text-muted">Téléphone</label>
+                                    <input type="tel" class="form-control" name="phone" placeholder="0555 00 00 00">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-medium small text-muted">Description du besoin *</label>
+                                    <textarea class="form-control" rows="4" name="description" required placeholder="Décrivez votre problème ou besoin..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-modern">
+                                    <i class="fas fa-paper-plane me-2"></i> Envoyer la demande
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+    <!-- Initialize AOS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        });
+    </script>
+</body>
+</html>
